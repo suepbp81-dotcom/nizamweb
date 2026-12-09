@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital - SMK Bhakti Persada Kendal</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Menghubungkan file CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR / HEADER -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">E-Library</span>
+                    <span class="brand-subtitle">SMK Bhakti Persada Kendal</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" aria-label="Navigasi Utama">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#kategori" class="nav-link">Katalog Jurusan</a>
+                <a href="#terbaru" class="nav-link">Koleksi Buku</a>
+                <a href="#riwayat-pinjam" class="nav-link">Pinjaman Saya (<span id="navBadgeCount">0</span>)</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#riwayat-pinjam" class="btn-outline">Daftar Pinjam</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="beranda">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <span class="hero-badge">🎓 Pusat Literasi & Kompetensi Vokasi</span>
+                    <h1>Perpustakaan Digital SMK Bhakti Persada Kendal</h1>
+                    <p>Akses ribuan referensi modul kejuruan, teknik mesin, otomotif, komputer, hingga literasi umum untuk mendukung keahlian siswa-siswi berkarakter unggul.</p>
+                    
+                    <!-- Search Bar Aktif -->
+                    <form id="searchForm" class="search-box" role="search" onsubmit="return false;">
+                        <input 
+                            type="search" 
+                            id="searchInput"
+                            placeholder="Cari judul buku (misal: Fiber Optik, Otomotif, Digital)..." 
+                            aria-label="Cari buku"
+                        >
+                        <button type="button" class="btn-primary" id="searchBtn">Cari Koleksi</button>
+                    </form>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <strong>3.800+</strong>
+                            <span>Modul & Buku</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <strong>4 Jurusan</strong>
+                            <span>Program Keahlian</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <strong>100%</strong>
+                            <span>Akses Digital</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Banner Card -->
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="featured-stack">
+                        <div class="stack-card card-top">
+                            <span class="tag-emerald">Unggulan Kendal</span>
+                            <h3>Modul Praktikum Vokasi Terpadu</h3>
+                            <p>Standar materi pembelajaran industri dan dunia kerja (IDUKA) terbaru.</p>
+                            <div class="stack-meta">Status: Tersedia untuk Peminjaman</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATEGORI JURUSAN & KOLEKSI -->
+        <section id="kategori" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Kategori & Kompetensi Keahlian</h2>
+                        <p>Klik salah satu kategori di bawah untuk memfilter buku secara instan.</p>
+                    </div>
+                </div>
+
+                <div class="category-grid">
+                    <article class="category-card clickable-card" onclick="filterByCategory('TKJ')">
+                        <div class="cat-icon icon-blue">💻</div>
+                        <h3>Teknik Komputer & Jaringan</h3>
+                        <p>Pemrograman web, jaringan komputer mikrotik, dan sistem administrasi server.</p>
+                        <span class="cat-count">950 Modul &rarr;</span>
+                    </article>
+
+                    <article class="category-card clickable-card" onclick="filterByCategory('Otomotif')">
+                        <div class="cat-icon icon-amber">⚙️</div>
+                        <h3>Teknik Otomotif / Mesin</h3>
+                        <p>Pemeliharaan mesin kendaraan ringan, kelistrikan otomotif, dan teknik permesinan.</p>
+                        <span class="cat-count">820 Buku &rarr;</span>
+                    </article>
+
+                    <article class="category-card clickable-card" onclick="filterByCategory('Bisnis')">
+                        <div class="cat-icon icon-emerald">📊</div>
+                        <h3>Akuntansi & Bisnis</h3>
+                        <p>Pengantar akuntansi keuangan, perbankan dasar, dan digital marketing.</p>
+                        <span class="cat-count">740 Buku &rarr;</span>
+                    </article>
+
+                    <article class="category-card clickable-card" onclick="filterByCategory('Umum')">
+                        <div class="cat-icon icon-purple">📚</div>
+                        <h3>Umum & Fiksi Literasi</h3>
+                        <p>Kumpulan novel motivasi remaja, sejarah nusantara, dan bahasa Inggris.</p>
+                        <span class="cat-count">1.290 Judul &rarr;</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAFTAR BUKU TERBARU -->
+        <section id="terbaru" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Koleksi Buku & Modul Terbaru</h2>
+                        <p id="searchStatus">Menampilkan semua koleksi buku terbaru.</p>
+                    </div>
+                    <button type="button" id="resetFilterBtn" class="btn-outline hidden" onclick="resetSearch()">Tampilkan Semua</button>
+                </div>
+
+                <!-- Pesan Kosong Jika Buku Tidak Ditemukan -->
+                <div id="emptyMessage" class="empty-state hidden">
+                    <p>⚠️ Maaf, buku atau modul yang Anda cari tidak ditemukan dalam katalog.</p>
+                </div>
+
+                <div class="book-grid" id="bookGrid">
+                    <!-- Buku 1 -->
+                    <article class="book-card" data-id="buku-1" data-category="TKJ" data-stock="8">
+                        <div class="book-cover cover-1">
+                            <span class="book-category-badge">TKJ / IT</span>
+                            <div class="cover-title">Instalasi Jaringan Fiber Optik & MikroTik</div>
+                        </div>
+                        <div class="book-body">
+                            <h3>Instalasi Jaringan Fiber Optik</h3>
+                            <p class="book-author">Tim Vokasi IT Bhakti Persada</p>
+                            <div class="book-footer">
+                                <span class="status-available" id="stock-buku-1">● Tersedia (8)</span>
+                                <button type="button" class="btn-borrow" id="btn-buku-1" onclick="bukaModalPinjam('buku-1', 'Instalasi Jaringan Fiber Optik')">Pinjam</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Buku 2 -->
+                    <article class="book-card" data-id="buku-2" data-category="Otomotif" data-stock="5">
+                        <div class="book-cover cover-2">
+                            <span class="book-category-badge">Otomotif</span>
+                            <div class="cover-title">Teknologi Motor Bakar Injeksi Modern</div>
+                        </div>
+                        <div class="book-body">
+                            <h3>Teknologi Motor Bakar Injeksi</h3>
+                            <p class="book-author">Drs. H. Mulyono, M.Pd.</p>
+                            <div class="book-footer">
+                                <span class="status-available" id="stock-buku-2">● Tersedia (5)</span>
+                                <button type="button" class="btn-borrow" id="btn-buku-2" onclick="bukaModalPinjam('buku-2', 'Teknologi Motor Bakar Injeksi')">Pinjam</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Buku 3 -->
+                    <article class="book-card" data-id="buku-3" data-category="Bisnis" data-stock="12">
+                        <div class="book-cover cover-3">
+                            <span class="book-category-badge">Bisnis</span>
+                            <div class="cover-title">Digital Marketing untuk UMKM & Kewirausahaan</div>
+                        </div>
+                        <div class="book-body">
+                            <h3>Digital Marketing Vokasi</h3>
+                            <p class="book-author">Siti Rahmawati, S.E.</p>
+                            <div class="book-footer">
+                                <span class="status-available" id="stock-buku-3">● Tersedia (12)</span>
+                                <button type="button" class="btn-borrow" id="btn-buku-3" onclick="bukaModalPinjam('buku-3', 'Digital Marketing Vokasi')">Pinjam</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Buku 4 -->
+                    <article class="book-card" data-id="buku-4" data-category="Umum" data-stock="7">
+                        <div class="book-cover cover-4">
+                            <span class="book-category-badge">Umum</span>
+                            <div class="cover-title">Kamus & Panduan Bahasa Inggris Industri</div>
+                        </div>
+                        <div class="book-body">
+                            <h3>English for Vocational High School</h3>
+                            <p class="book-author">Ahmad Fauzi, M.Ed.</p>
+                            <div class="book-footer">
+                                <span class="status-available" id="stock-buku-4">● Tersedia (7)</span>
+                                <button type="button" class="btn-borrow" id="btn-buku-4" onclick="bukaModalPinjam('buku-4', 'English for Vocational High School')">Pinjam</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION DAFTAR PEMINJAMAN AKTIF -->
+        <section id="riwayat-pinjam" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2>Daftar Peminjaman Buku</h2>
+                        <p>Pantau buku yang sedang Anda pinjam atau lakukan pengembalian buku di sini.</p>
+                    </div>
+                </div>
+
+                <div id="loanEmptyState" class="empty-state">
+                    <p>Belum ada buku yang dipinjam. Klik tombol <strong>"Pinjam"</strong> pada katalog buku di atas.</p>
+                </div>
+
+                <div id="loanListContainer" class="loan-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL FORMULIR PEMINJAMAN -->
+    <div id="borrowModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalTitle">Formulir Peminjaman Buku</h3>
+                <button type="button" class="modal-close" onclick="tutupModalPinjam()" aria-label="Tutup">&times;</button>
+            </div>
+            <form id="borrowForm" onsubmit="prosesPeminjaman(event)">
+                <input type="hidden" id="modalBookId">
+                
+                <div class="form-group">
+                    <label>Judul Buku / Modul</label>
+                    <input type="text" id="modalBookTitle" readonly class="input-readonly">
+                </div>
+
+                <div class="form-group">
+                    <label for="borrowerName">Nama Lengkap Siswa / Guru *</label>
+                    <input type="text" id="borrowerName" placeholder="Contoh: Budi Santoso" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="borrowerClass">Kelas & Jurusan *</label>
+                    <select id="borrowerClass" required>
+                        <option value="">-- Pilih Kelas / Jurusan --</option>
+                        <option value="X TKJ">X TKJ (Teknik Komputer & Jaringan)</option>
+                        <option value="XI TKJ">XI TKJ (Teknik Komputer & Jaringan)</option>
+                        <option value="XII TKJ">XII TKJ (Teknik Komputer & Jaringan)</option>
+                        <option value="X TKR / Otomotif">X TKR / Otomotif</option>
+                        <option value="XI TKR / Otomotif">XI TKR / Otomotif</option>
+                        <option value="XII TKR / Otomotif">XII TKR / Otomotif</option>
+                        <option value="X AKL / Bisnis">X AKL / Bisnis</option>
+                        <option value="XI AKL / Bisnis">XI AKL / Bisnis</option>
+                        <option value="XII AKL / Bisnis">XII AKL / Bisnis</option>
+                        <option value="Guru / Staf Sekolah">Guru / Staf Sekolah</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="borrowDuration">Durasi Peminjaman</label>
+                    <select id="borrowDuration">
+                        <option value="3 Hari">3 Hari</option>
+                        <option value="7 Hari" selected>7 Hari (1 Minggu)</option>
+                        <option value="14 Hari">14 Hari (2 Minggu)</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-outline" onclick="tutupModalPinjam()">Batal</button>
+                    <button type="submit" class="btn-primary">Konfirmasi Pinjam</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER / PROFIL SEKOLAH -->
+    <footer id="tentang" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <h3>Perpustakaan SMK Bhakti Persada Kendal</h3>
+                <p>Pusat informasi, sumber belajar mandiri, dan penunjang kompetensi kejuruan bagi seluruh siswa-siswi SMK Bhakti Persada Kabupaten Kendal, Jawa Tengah.</p>
+            </div>
+
+            <div class="footer-info">
+                <h4>Jam Layanan Perpustakaan</h4>
+                <ul>
+                    <li>Senin – Kamis: 07.00 – 15.15 WIB</li>
+                    <li>Jumat: 07.00 – 11.00 WIB</li>
+                    <li>Sabtu & minggu : libur</li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Kontak & Lokasi</h4>
+                <ul>
+                    <li>📍 Kab. Kendal, Jawa Tengah</li>
+                    <li>📞 (088216170331) Pelayanan Perpustakaan</li>
+                    <li>✉️ perpus@smkbhaktipersadakendal.sch.id</li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram Sekolah">Instagram</a>
+                    <a href="#" aria-label="YouTube Sekolah">YouTube</a>
+                    <a href="#" aria-label="Website Sekolah">Web Resmi</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 Perpustakaan SMK Bhakti Persada Kendal. Seluruh Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT PENCARIAN & PEMINJAMAN -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const bookCards = document.querySelectorAll('.book-card');
+        const searchStatus = document.getElementById('searchStatus');
+        const emptyMessage = document.getElementById('emptyMessage');
+        const resetFilterBtn = document.getElementById('resetFilterBtn');
+        const sectionTerbaru = document.getElementById('terbaru');
+
+        let daftarPinjaman = [];
+
+        function filterBooks(keyword) {
+            const query = keyword.toLowerCase().trim();
+            let visibleCount = 0;
+
+            bookCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const author = card.querySelector('.book-author').textContent.toLowerCase();
+                const badge = card.querySelector('.book-category-badge').textContent.toLowerCase();
+                
+                if (title.includes(query) || author.includes(query) || badge.includes(query)) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                emptyMessage.classList.remove('hidden');
+            } else {
+                emptyMessage.classList.add('hidden');
+            }
+
+            if (query !== '') {
+                searchStatus.textContent = `Hasil pencarian untuk: "${keyword}" (${visibleCount} ditemukan)`;
+                resetFilterBtn.classList.remove('hidden');
+            } else {
+                searchStatus.textContent = 'Menampilkan semua koleksi buku terbaru.';
+                resetFilterBtn.classList.add('hidden');
+            }
+        }
+
+        function filterByCategory(category) {
+            let visibleCount = 0;
+            bookCards.forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (cardCat === category) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            emptyMessage.classList.add('hidden');
+            searchStatus.textContent = `Kategori terpilih: ${category} (${visibleCount} buku)`;
+            resetFilterBtn.classList.remove('hidden');
+            sectionTerbaru.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetSearch() {
+            searchInput.value = '';
+            bookCards.forEach(card => card.style.display = 'flex');
+            emptyMessage.classList.add('hidden');
+            searchStatus.textContent = 'Menampilkan semua koleksi buku terbaru.';
+            resetFilterBtn.classList.add('hidden');
+        }
+
+        searchBtn.addEventListener('click', function() {
+            filterBooks(searchInput.value);
+            sectionTerbaru.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        searchInput.addEventListener('keyup', function(e) {
+            filterBooks(searchInput.value);
+            if(e.key === 'Enter') {
+                sectionTerbaru.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        const borrowModal = document.getElementById('borrowModal');
+        const modalBookId = document.getElementById('modalBookId');
+        const modalBookTitle = document.getElementById('modalBookTitle');
+        const borrowForm = document.getElementById('borrowForm');
+
+        function bukaModalPinjam(bookId, bookTitle) {
+            const card = document.querySelector(`.book-card[data-id="${bookId}"]`);
+            const stokSekarang = parseInt(card.getAttribute('data-stock'), 10);
+
+            if (stokSekarang <= 0) {
+                alert('Maaf, stok buku ini sedang habis dipinjam.');
+                return;
+            }
+
+            modalBookId.value = bookId;
+            modalBookTitle.value = bookTitle;
+            borrowModal.classList.remove('hidden');
+        }
+
+        function tutupModalPinjam() {
+            borrowModal.classList.add('hidden');
+            borrowForm.reset();
+        }
+
+        function updateTampilanStok(bookId, stokBaru) {
+            const card = document.querySelector(`.book-card[data-id="${bookId}"]`);
+            const stockLabel = document.getElementById(`stock-${bookId}`);
+            const borrowBtn = document.getElementById(`btn-${bookId}`);
+
+            card.setAttribute('data-stock', stokBaru);
+
+            if (stokBaru > 0) {
+                stockLabel.textContent = `● Tersedia (${stokBaru})`;
+                stockLabel.className = 'status-available';
+                borrowBtn.disabled = false;
+                borrowBtn.textContent = 'Pinjam';
+            } else {
+                stockLabel.textContent = '● Stok Habis (0)';
+                stockLabel.className = 'status-empty';
+                borrowBtn.disabled = true;
+                borrowBtn.textContent = 'Habis';
+            }
+        }
+
+        function prosesPeminjaman(event) {
+            event.preventDefault();
+
+            const bookId = modalBookId.value;
+            const bookTitle = modalBookTitle.value;
+            const borrowerName = document.getElementById('borrowerName').value.trim();
+            const borrowerClass = document.getElementById('borrowerClass').value;
+            const borrowDuration = document.getElementById('borrowDuration').value;
+
+            const card = document.querySelector(`.book-card[data-id="${bookId}"]`);
+            let stokSekarang = parseInt(card.getAttribute('data-stock'), 10);
+
+            if (stokSekarang > 0) {
+                stokSekarang -= 1;
+                updateTampilanStok(bookId, stokSekarang);
+
+                const kodePinjam = 'BPK-' + Math.floor(1000 + Math.random() * 9000);
+                const tanggalPinjam = new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+
+                daftarPinjaman.push({
+                    kode: kodePinjam,
+                    bookId: bookId,
+                    judul: bookTitle,
+                    peminjam: borrowerName,
+                    kelas: borrowerClass,
+                    durasi: borrowDuration,
+                    tanggal: tanggalPinjam
+                });
+
+                renderDaftarPinjaman();
+                tutupModalPinjam();
+                document.getElementById('riwayat-pinjam').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function kembalikanBuku(index) {
+            const item = daftarPinjaman[index];
+            const card = document.querySelector(`.book-card[data-id="${item.bookId}"]`);
+            let stokSekarang = parseInt(card.getAttribute('data-stock'), 10);
+
+            updateTampilanStok(item.bookId, stokSekarang + 1);
+            daftarPinjaman.splice(index, 1);
+            renderDaftarPinjaman();
+        }
+
+        function renderDaftarPinjaman() {
+            const loanContainer = document.getElementById('loanListContainer');
+            const loanEmptyState = document.getElementById('loanEmptyState');
+            const navBadgeCount = document.getElementById('navBadgeCount');
+
+            navBadgeCount.textContent = daftarPinjaman.length;
+
+            if (daftarPinjaman.length === 0) {
+                loanEmptyState.classList.remove('hidden');
+                loanContainer.innerHTML = '';
+                return;
+            }
+
+            loanEmptyState.classList.add('hidden');
+            loanContainer.innerHTML = daftarPinjaman.map((item, idx) => `
+                <article class="loan-card">
+                    <div class="loan-card-top">
+                        <span class="loan-code">Kode: ${item.kode}</span>
+                        <span class="loan-badge">Dipinjam (${item.durasi})</span>
+                    </div>
+                    <h4>${item.judul}</h4>
+                    <p class="loan-meta">Peminjam: <strong>${item.peminjam}</strong> (${item.kelas})</p>
+                    <p class="loan-date">Tanggal Pinjam: ${item.tanggal}</p>
+                    <button type="button" class="btn-return" onclick="kembalikanBuku(${idx})">Kembalikan Buku</button>
+                </article>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
